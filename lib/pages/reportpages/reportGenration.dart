@@ -95,8 +95,10 @@ class _ReportGenrationState extends State<ReportGenration> {
                 Text("${selectedDate.toLocal()}".split(' ')[0]),
                 SizedBox(height: 20.0,),
                 // ignore: deprecated_member_use
-                RaisedButton(
-                  color: Colors.red,
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.red,
+                  ),
                   onPressed: () => _selectDate(context),
                   child: Text('Select date',style: TextStyle(color: Colors.white),),
                 ),
@@ -110,8 +112,10 @@ class _ReportGenrationState extends State<ReportGenration> {
                 Text("${selectedDate2.toLocal()}".split(' ')[0]),
                 SizedBox(height: 20.0,),
                 // ignore: deprecated_member_use
-                RaisedButton(
-                  color: Colors.red,
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.red,
+                  ),
                   onPressed: () => _selectDate2(context),
                   child: Text('Select date',style: TextStyle(color: Colors.white),),
                 ),
@@ -125,7 +129,7 @@ class _ReportGenrationState extends State<ReportGenration> {
                 Navigator.of(context).push(
           MaterialPageRoute(builder: (context) => ReportPdfDownloadPage()),
       
-                );}, child: Text("Genrate Report"),
+                );}, child: Text("Generate Report"),
               style: ElevatedButton.styleFrom(
                 fixedSize: Size(300, 40)
               ),

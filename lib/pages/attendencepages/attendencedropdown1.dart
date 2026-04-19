@@ -52,8 +52,8 @@ class _AttendenceDropdownPage1State extends State<AttendenceDropdownPage1> {
                             }, child: Text("Next"),
                           style: ElevatedButton.styleFrom(
                             fixedSize: Size(300,60),
-                            primary: Colors.grey[100],
-                            onPrimary: Colors.black,
+                            backgroundColor: Colors.grey[100],
+                            foregroundColor: Colors.black,
                             elevation: 10,
                             textStyle: TextStyle(fontSize: 20)
                           ),

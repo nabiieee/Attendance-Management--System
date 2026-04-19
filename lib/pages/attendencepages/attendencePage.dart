@@ -1,5 +1,7 @@
 // ignore_for_file: non_constant_identifier_names
 
+import 'package:attendence_management_system/pages/attendencepages/attendance_sheet_page.dart';
+import 'package:attendence_management_system/pages/attendencepages/present_students_page.dart';
 import 'package:attendence_management_system/pages/bottomNavBar.dart';
 import 'package:attendence_management_system/theme/colors.dart';
 import 'package:attendence_management_system/utils/names.dart';
@@ -72,10 +74,16 @@ class _AttendencePageState extends State<AttendencePage> {
                     child: const Text('Cancel'),
                   ),
                   TextButton(
-                    onPressed: () => {
-                      ResetState(),
-                      Navigator.of(context).pushAndRemoveUntil(
-          MaterialPageRoute(builder: (context) => LoginNavScreen()),(route)=>false)
+                    onPressed: () {
+                      Navigator.pop(context);
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (context) => AttendanceSheetPage(
+                            students: studentvar,
+                            attendanceStatus: isSelectedList,
+                          ),
+                        ),
+                      );
                     },
                     child: const Text('Submit'),
                   ),

@@ -124,7 +124,7 @@ class _LoginPageState extends State<LoginPage> {
                             shape: new RoundedRectangleBorder(
                               borderRadius: new BorderRadius.circular(15),
                             ),
-                            primary: (Color.fromRGBO(6, 0, 79, 1)),
+                            backgroundColor: (Color.fromRGBO(6, 0, 79, 1)),
                             fixedSize: Size(300, 60),
                           ),
                         ),

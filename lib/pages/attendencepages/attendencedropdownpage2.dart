@@ -74,11 +74,14 @@ class _AttendenceDropdownpage2State extends State<AttendenceDropdownpage2> {
               // Text("${selectedDate.toLocal()}".split(' ')[0]),
                 // SizedBox(height: 20.0,),
                 // ignore: deprecated_member_use
-                RaisedButton(
-                  color: Colors.red,
-                  onPressed: () => _selectDate(context),
-                  child: Text('Select date',style: TextStyle(color: Colors.white),),
-                ),
+                ElevatedButton(
+  onPressed: () {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (context) => AttendencePage()),
+    );
+  },
+  child: Text("Click"),
+),
               // Row(children: [
               //   SizedBox(
               //     width: 30,
@@ -201,7 +204,7 @@ class _AttendenceDropdownpage2State extends State<AttendenceDropdownpage2> {
               //     ),
                 
               // ]),
-              SizedBox(height: 20,),
+              SizedBox(height: 20),
               Center(
                 child: Container(
                   // height: 300,

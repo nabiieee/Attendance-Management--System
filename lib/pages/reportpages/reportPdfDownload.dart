@@ -1,5 +1,18 @@
 import 'package:flutter/material.dart';
+// import 'dart:html' as html;
 
+// void downloadReport() {
+//   final content = "Attendance Report\n\nGenerated Successfully!";
+  
+//   final blob = html.Blob([content]);
+//   final url = html.Url.createObjectUrlFromBlob(blob);
+
+//   final anchor = html.AnchorElement(href: url)
+//     ..setAttribute("download", "attendance_report.txt");
+//     ..click();
+
+//   html.Url.revokeObjectUrl(url);
+// }
 class ReportPdfDownloadPage extends StatefulWidget {
   const ReportPdfDownloadPage({Key? key}) : super(key: key);
 

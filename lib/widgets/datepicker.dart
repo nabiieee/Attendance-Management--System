@@ -53,7 +53,7 @@ class _MyHomePageState extends State<MyHomePage> {
             Text("${selectedDate.toLocal()}".split(' ')[0]),
             SizedBox(height: 20.0,),
             // ignore: deprecated_member_use
-            RaisedButton(
+            ElevatedButton(
               onPressed: () => _selectDate(context),
               child: Text('Select date'),
             ),

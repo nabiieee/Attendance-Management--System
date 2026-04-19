@@ -130,8 +130,8 @@ class _FacultyDetailsPageState extends State<FacultyDetailsPage> {
                         },
                         child: Text("Edit"),
                         style: ElevatedButton.styleFrom(
-                            primary: Colors.white,
-                            onPrimary: Colors.grey[600],
+                           backgroundColor: Colors.white,
+                            foregroundColor: Colors.grey[600],
                             shape: new RoundedRectangleBorder(
                                 borderRadius: new BorderRadius.circular(10.0)),
                             // fixedSize: Size(200, 40),

@@ -6,7 +6,8 @@
         id("dev.flutter.flutter-gradle-plugin")
 }
 
-android {
+
+
     namespace = "com.example.attendence_management_system"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion

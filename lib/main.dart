@@ -67,8 +67,4 @@ class myApp extends StatelessWidget {
   }
 }
 
-// to do
-// profile photo change nhi hori
-// profile photo widget mai default wali daalni hai
-// toggle buttons kaam nhi karre 
-// drop downs kaam nhi karre n drop downs ke variables set nhi hai 
+// 

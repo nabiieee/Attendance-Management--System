@@ -2,6 +2,11 @@ import 'package:attendence_management_system/pages/attendencepages/attendencedro
 import 'package:attendence_management_system/widgets/dropDownWidget.dart';
 import 'package:attendence_management_system/utils/names.dart';
 import 'package:flutter/material.dart';
+import 'package:pdf/widgets.dart' as pw;
+import 'package:path_provider/path_provider.dart';
+import 'dart:io';
+import 'package:permission_handler/permission_handler.dart';
+import 'package:share_plus/share_plus.dart';
 
 class AttendenceDropdownPage1 extends StatefulWidget {
   const AttendenceDropdownPage1({ Key? key }) : super(key: key);
@@ -57,6 +62,11 @@ class _AttendenceDropdownPage1State extends State<AttendenceDropdownPage1> {
                             elevation: 10,
                             textStyle: TextStyle(fontSize: 20)
                           ),
+                          ElevatedButton(
+                            onPressed: () async {
+                              await generateAndDownloadPDF();
+                            },
+                            child: Text('Generate Report'),
                           )
                         ],
                       ),
@@ -88,5 +98,44 @@ class _AttendenceDropdownPage1State extends State<AttendenceDropdownPage1> {
         ),
       
     );
+  }
+
+  Future<void> generateAndDownloadPDF() async {
+    final pdf = pw.Document();
+
+    pdf.addPage(
+      pw.Page(
+        build: (pw.Context context) => pw.Center(
+          child: pw.Text('Attendance Report', style: pw.TextStyle(fontSize: 24)),
+        ),
+      ),
+    );
+
+    try {
+      // Get temporary directory to save the PDF
+      final directory = await getTemporaryDirectory();
+      final file = File("${directory.path}/AttendanceReport.pdf");
+      await file.writeAsBytes(await pdf.save());
+      print("PDF saved at: ${file.path}");
+      
+      // Share the PDF file
+      await Share.shareXFiles(
+        [XFile(file.path)],
+        text: 'Attendance Report',
+      );
+      
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('PDF generated and ready to share!')),
+        );
+      }
+    } catch (e) {
+      print("Error saving PDF: $e");
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error generating PDF: $e')),
+        );
+      }
+    }
   }
 }
